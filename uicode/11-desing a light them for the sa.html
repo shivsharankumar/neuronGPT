@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        
+        @keyframes mesh-gradient {
+            0%, 100% { transform: translate(0%, 0%) scale(1); }
+            33% { transform: translate(10%, -5%) scale(1.1); }
+            66% { transform: translate(-5%, 5%) scale(0.95); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-mesh {
+            animation: mesh-gradient 15s ease-in-out infinite;
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .animate-pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+        
+        .animate-marquee {
+            animation: marquee 30s linear infinite;
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .gradient-gold {
+            background: linear-gradient(135deg, #c9b037 0%, #e8d48b 50%, #c9b037 100%);
+        }
+        
+        .gradient-light-depth {
+            background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+        }
+        
+        .gradient-shimmer {
+            background: linear-gradient(90deg, #9a8429 0%, #c9b037 25%, #e8d48b 50%, #c9b037 75%, #9a8429 100%);
+            background-size: 2000px 100%;
+            animation: shimmer 3s linear infinite;
+        }
+        
+        .glass-effect-light {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(201, 176, 55, 0.1);
+        }
+        
+        .mesh-bg-light {
+            background: radial-gradient(circle at 20% 50%, rgba(201, 176, 55, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(192, 192, 192, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(168, 168, 184, 0.04) 0%, transparent 50%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(201, 176, 55, 0.15);
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, #c9b037 0%, #e8d48b 50%, #c9b037 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            opacity: 0.9;
+            box-shadow: 0 10px 30px rgba(201, 176, 55, 0.3);
+        }
+        
+        .btn-outlined-light {
+            border: 2px solid #c9b037;
+            color: #c9b037;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outlined-light:hover {
+            background: rgba(201, 176, 55, 0.05);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bg-light-primary': '#ffffff',
+                        'bg-light-secondary': '#f8f9fa',
+                        'bg-light-tertiary': '#f0f1f3',
+                        'bg-light-elevated': '#e8e9eb',
+                        'gold-primary': '#c9b037',
+                        'gold-light': '#e8d48b',
+                        'gold-dark': '#9a8429',
+                        'silver': '#c0c0c0',
+                        'chrome': '#e8e8e8',
+                        'platinum': '#a8a8b8',
+                        'text-light-primary': '#1a1a1a',
+                        'text-light-secondary': '#3a3a3a',
+                        'text-light-tertiary': '#6a6a6a',
+                        'text-light-muted': '#9a9aaa',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bg-light-primary text-text-light-primary overflow-x-hidden">
+
+<nav id="header" class="fixed top-0 left-0 right-0 z-50 glass-effect-light shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-20 h-[72px] flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 gradient-gold rounded-lg flex items-center justify-center shadow-md">
+                <i class="fa-solid fa-brain text-white text-lg"></i>
+            </div>
+            <span class="font-display text-2xl font-bold text-gold-primary">Euron</span>
+        </div>
+        
+        <div class="flex items-center space-x-8">
+            <a href="#features" class="text-text-light-secondary hover:text-gold-primary transition-colors text-sm font-medium">Features</a>
+            <a href="#pricing" class="text-text-light-secondary hover:text-gold-primary transition-colors text-sm font-medium">Pricing</a>
+            <a href="#models" class="text-text-light-secondary hover:text-gold-primary transition-colors text-sm font-medium">Models</a>
+            <a href="#api" class="text-text-light-secondary hover:text-gold-primary transition-colors text-sm font-medium">API</a>
+            <a href="#blog" class="text-text-light-secondary hover:text-gold-primary transition-colors text-sm font-medium">Blog</a>
+        </div>
+        
+        <div class="flex items-center space-x-4">
+            <button class="text-text-light-secondary hover:text-gold-primary transition-colors text-sm font-medium px-4 py-2">Sign In</button>
+            <button class="btn-gold text-white text-sm font-semibold px-6 py-3 rounded-xl shadow-md">Get Started Free</button>
+        </div>
+    </div>
+</nav>
+
+<section id="hero" class="relative min-h-[800px] flex items-center justify-center overflow-hidden pt-[72px]">
+    <div class="absolute inset-0 mesh-bg-light bg-bg-light-primary">
+        <div class="absolute inset-0 animate-mesh opacity-20">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-gold-primary rounded-full blur-3xl opacity-15"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-400 rounded-full blur-3xl opacity-10"></div>
+        </div>
+    </div>
+    
+    <div class="relative z-10 max-w-[1280px] mx-auto px-20 py-24 text-center">
+        <div class="animate-fadeInUp space-y-8">
+            <h1 class="font-display text-7xl font-bold leading-tight text-text-light-primary">
+                One Interface. <br/>
+                <span class="gradient-shimmer bg-clip-text text-transparent">Every AI Model.</span>
+            </h1>
+            
+            <p class="text-xl text-text-light-tertiary max-w-3xl mx-auto leading-relaxed">
+                Access GPT-4, UX Pilot, Gemini, Llama, DALL-E and 50+ AI models through one beautiful, intelligent platform. No more switching between apps.
+            </p>
+            
+            <div class="flex items-center justify-center space-x-4 pt-6">
+                <button class="btn-gold text-white text-base font-semibold px-8 py-4 rounded-xl shadow-lg">
+                    Start Free
+                </button>
+                <button class="btn-outlined-light text-base font-semibold px-8 py-4 rounded-xl flex items-center space-x-2 bg-white">
+                    <i class="fa-solid fa-play text-sm"></i>
+                    <span>Watch Demo</span>
+                </button>
+            </div>
+            
+            <div class="flex items-center justify-center space-x-8 pt-12">
+                <div class="flex items-center space-x-2 bg-white px-6 py-3 rounded-full border border-gold-primary border-opacity-20 shadow-sm">
+                    <i class="fa-solid fa-layer-group text-gold-primary text-sm"></i>
+                    <span class="text-sm text-text-light-secondary">50+ AI Models</span>
+                </div>
+                <div class="flex items-center space-x-2 bg-white px-6 py-3 rounded-full border border-gold-primary border-opacity-20 shadow-sm">
+                    <i class="fa-solid fa-circle-check text-gold-primary text-sm"></i>
+                    <span class="text-sm text-text-light-secondary">99.9% Uptime</span>
+                </div>
+                <div class="flex items-center space-x-2 bg-white px-6 py-3 rounded-full border border-gold-primary border-opacity-20 shadow-sm">
+                    <i class="fa-solid fa-building text-gold-primary text-sm"></i>
+                    <span class="text-sm text-text-light-secondary">Enterprise Ready</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-16 animate-float">
+            <div class="bg-white rounded-2xl border border-gold-primary border-opacity-20 p-2 shadow-2xl max-w-5xl mx-auto">
+                <div class="bg-bg-light-secondary rounded-xl overflow-hidden">
+                    <div class="h-8 bg-bg-light-tertiary flex items-center px-4 space-x-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <i class="fa-solid fa-comments text-gold-primary"></i>
+                                <span class="text-sm text-text-light-secondary">Chat Mode</span>
+                            </div>
+                            <div class="flex items-center space-x-2 bg-white px-4 py-2 rounded-lg border border-gold-primary border-opacity-20">
+                                <i class="fa-solid fa-robot text-gold-primary text-sm"></i>
+                                <span class="text-sm text-text-light-secondary">GPT-4</span>
+                                <i class="fa-solid fa-chevron-down text-text-light-muted text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-white rounded-lg p-4 text-left border border-gold-primary border-opacity-10">
+                                <p class="text-sm text-text-light-secondary">Explain quantum computing in simple terms</p>
+                            </div>
+                            <div class="bg-gold-primary bg-opacity-5 border border-gold-primary border-opacity-20 rounded-lg p-4 text-left">
+                                <p class="text-sm text-text-light-secondary">Quantum computing uses quantum mechanics principles like superposition and entanglement to process information...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="logo-cloud" class="py-16 bg-bg-light-secondary border-y border-gold-primary border-opacity-10">
+    <div class="max-w-[1280px] mx-auto px-20">
+        <p class="text-center text-text-light-muted text-sm mb-8">Trusted by teams at</p>
+        <div class="flex items-center justify-center space-x-12 opacity-40">
+            <i class="fa-brands fa-google text-4xl text-text-light-tertiary"></i>
+            <i class="fa-brands fa-microsoft text-4xl text-text-light-tertiary"></i>
+            <i class="fa-brands fa-apple text-4xl text-text-light-tertiary"></i>
+            <i class="fa-brands fa-amazon text-4xl text-text-light-tertiary"></i>
+            <i class="fa-brands fa-meta text-4xl text-text-light-tertiary"></i>
+            <i class="fa-brands fa-spotify text-4xl text-text-light-tertiary"></i>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="py-24 bg-bg-light-primary">
+    <div class="max-w-[1280px] mx-auto px-20">
+        <div class="text-center mb-16">
+            <h2 class="font-display text-5xl font-bold mb-4 text-text-light-primary">Why Euron Chat?</h2>
+            <p class="text-xl text-text-light-tertiary max-w-2xl mx-auto">Everything you need to supercharge your AI workflow in one intelligent platform</p>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl p-8 border border-gold-primary border-opacity-10 card-hover shadow-sm">
+                <div class="w-14 h-14 bg-gold-primary bg-opacity-10 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-route text-gold-primary text-2xl"></i>
+                </div>
+                <h3 class="font-display text-2xl font-semibold mb-3 text-text-light-primary">Intelligent Router</h3>
+                <p class="text-text-light-tertiary leading-relaxed">Our AI analyzes your request and automatically selects the best model. GPT-4 for reasoning, UX Pilot for writing, Gemini for analysis.</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-8 border border-gold-primary border-opacity-10 card-hover shadow-sm">
+                <div class="w-14 h-14 bg-gold-primary bg-opacity-10 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-coins text-gold-primary text-2xl"></i>
+                </div>
+                <h3 class="font-display text-2xl font-semibold mb-3 text-text-light-primary">Unified Credits</h3>
+                <p class="text-text-light-tertiary leading-relaxed">One credit balance for all models. Clear pricing per token. No surprise bills or complex calculations.</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-8 border border-gold-primary border-opacity-10 card-hover shadow-sm">
+                <div class="w-14 h-14 bg-gold-primary bg-opacity-10 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-code text-gold-primary text-2xl"></i>
+                </div>
+                <h3 class="font-display text-2xl font-semibold mb-3 text-text-light-primary">Code Mode</h3>
+                <p class="text-text-light-tertiary leading-relaxed">Syntax highlighting, code execution, debugging assistance. Optimized for UX Pilot 3.5 and GPT-4 Turbo.</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-8 border border-gold-primary border-opacity-10 card-hover shadow-sm">
+                <div class="w-14 h-14 bg-gold-primary bg-opacity-10 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-book-open text-gold-primary text-2xl"></i>
+                </div>
+                <h3 class="font-display text-2xl font-semibold mb-3 text-text-light-primary">Research Mode</h3>
+                <p class="text-text-light-tertiary leading-relaxed">Web search with citations. Perplexity-powered deep research. Perfect for fact-checking and reports.</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-8 border border-gold-primary border-opacity-10 card-hover shadow-sm">
+                <div class="w-14 h-14 bg-gold-primary bg-opacity-10 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-image text-gold-primary text-2xl"></i>
+                </div>
+                <h3 class="font-display text-2xl font-semibold mb-3 text-text-light-primary">Image Generation</h3>
+                <p class="text-text-light-tertiary leading-relaxed">DALL-E 3, Stable Diffusion XL, and more. Create, edit, and upscale images with natural language.</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-8 border border-gold-primary border-opacity-10 card-hover shadow-sm">
+                <div class="w-14 h-14 bg-gold-primary bg-opacity-10 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-users text-gold-primary text-2xl"></i>
+                </div>
+                <h3 class="font-display text-2xl font-semibold mb-3 text-text-light-primary">Team Workspaces</h3>
+                <p class="text-text-light-tertiary leading-relaxed">Shared conversations, role-based access, SSO integration. Built for enterprise collaboration.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="product-showcase" class="py-24 bg-bg-light-secondary">
+    <div class="max-w-[1280px] mx-auto px-20">
+        <div class="grid grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="font-display text-5xl font-bold mb-6 text-text-light-primary">See It In Action</h2>
+                <p class="text-xl text-text-light-tertiary mb-8 leading-relaxed">Switch between modes seamlessly. Our intelligent interface adapts to your workflow.</p>
+                
+                <div class="flex flex-wrap gap-3 mb-8">
+                    <button class="px-6 py-3 bg-gold-primary text-white rounded-xl font-medium flex items-center space-x-2 shadow-md">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>Chat</span>
+                    </button>
+                    <button class="px-6 py-3 bg-white text-text-light-secondary rounded-xl font-medium flex items-center space-x-2 hover:bg-bg-light-tertiary transition-colors border border-gold-primary border-opacity-10">
+                        <i class="fa-solid fa-code"></i>
+                        <span>Code</span>
+                    </button>
+                    <button class="px-6 py-3 bg-white text-text-light-secondary rounded-xl font-medium flex items-center space-x-2 hover:bg-bg-light-tertiary transition-colors border border-gold-primary border-opacity-10">
+                        <i class="fa-solid fa-search"></i>
+                        <span>Research</span>
+                    </button>
+                    <button class="px-6 py-3 bg-white text-text-light-secondary rounded-xl font-medium flex items-center space-x-2 hover:bg-bg-light-tertiary transition-colors border border-gold-primary border-opacity-10">
+                        <i class="fa-solid fa-image"></i>
+                        <span>Image</span>
+                    </button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3">
+                        <i class="fa-solid fa-check text-gold-primary mt-1"></i>
+                        <div>
+                            <p class="font-semibold text-text-light-secondary">Smart Model Selection</p>
+                            <p class="text-sm text-text-light-tertiary">Automatically picks the best AI for your task</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fa-solid fa-check text-gold-primary mt-1"></i>
+                        <div>
+                            <p class="font-semibold text-text-light-secondary">Real-time Streaming</p>
+                            <p class="text-sm text-text-light-tertiary">See responses as they're generated</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fa-solid fa-check text-gold-primary mt-1"></i>
+                        <div>
+                            <p class="font-semibold text-text-light-secondary">Credit Transparency</p>
+                            <p class="text-sm text-text-light-tertiary">Always know what you're spending</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl border border-gold-primary border-opacity-20 p-2 shadow-2xl">
+                <div class="bg-bg-light-secondary rounded-xl overflow-hidden">
+                    <div class="h-10 bg-bg-light-tertiary flex items-center px-4 space-x-2 border-b border-gold-primary border-opacity-10">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <div class="p-6 space-y-4 h-[400px]">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2 bg-white px-4 py-2 rounded-lg border border-gold-primary border-opacity-20">
+                                <i class="fa-solid fa-robot text-gold-primary"></i>
+                                <span class="text-sm text-text-light-secondary">GPT-4o</span>
+                                <i class="fa-solid fa-chevron-down text-text-light-muted text-xs"></i>
+                            </div>
+                            <div class="flex items-center space-x-2 text-xs text-text-light-muted">
+                                <i class="fa-solid fa-coins text-gold-primary"></i>
+                                <span>2,450 credits</span>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-white rounded-lg p-4 border border-gold-primary border-opacity-10">
+                                <p class="text-sm text-text-light-secondary">Write a Python function to calculate Fibonacci numbers</p>
+                            </div>
+                            <div class="bg-gold-primary bg-opacity-5 border border-gold-primary border-opacity-20 rounded-lg p-4">
+                                <pre class="text-xs text-text-light-secondary font-mono">def fibonacci(n):
+    if n <= 1:
+        return n
+    return fibonacci(n-1) + fibonacci(n-2)</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="how-it-works" class="py-24 bg-bg-light-primary">
+    <div class="max-w-[1280px] mx-auto px-20">
+        <div class="text-center mb-16">
+            <h2 class="font-display text-5xl font-bold mb-4 text-text-light-primary">How It Works</h2>
+            <p class="text-xl text-text-light-tertiary max-w-2xl mx-auto">Three simple steps to supercharged AI conversations</p>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-12 relative">
+            <div class="absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold-primary to-transparent opacity-20"></div>
+            
+            <div class="relative text-center">
+                <div class="w-20 h-20 bg-gold-primary rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <span class="font-display text-3xl font-bold text-white">1</span>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-gold-primary border-opacity-10 shadow-sm">
+                    <div class="w-12 h-12 bg-gold-primary bg-opacity-10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-layer-group text-gold-primary text-xl"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-semibold mb-3 text-text-light-primary">Choose Your Mode</h3>
+                    <p class="text-text-light-tertiary">Select chat, code, research, or image generation based on your task</p>
+                </div>
+            </div>
+            
+            <div class="relative text-center">
+                <div class="w-20 h-20 bg-gold-primary rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <span class="font-display text-3xl font-bold text-white">2</span>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-gold-primary border-opacity-10 shadow-sm">
+                    <div class="w-12 h-12 bg-gold-primary bg-opacity-10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-microchip text-gold-primary text-xl"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-semibold mb-3 text-text-light-primary">AI Selects Best Model</h3>
+                    <p class="text-text-light-tertiary">Our intelligent router picks the optimal model, or choose your own</p>
+                </div>
+            </div>
+            
+            <div class="relative text-center">
+                <div class="w-20 h-20 bg-gold-primary rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <span class="font-display text-3xl font-bold text-white">3</span>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-gold-primary border-opacity-10 shadow-sm">
+                    <div class="w-12 h-12 bg-gold-primary bg-opacity-10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-sparkles text-gold-primary text-xl"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-semibold mb-3 text-text-light-primary">Get Superior Results</h3>
+                    <p class="text-text-light-tertiary">Streaming responses, code execution, citations, and more</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="models" class="py-24 bg-bg-light-secondary">
+    <div class="max-w-[1280px] mx-auto px-20">
+        <div class="text-center mb-16">
+            <h2 class="font-display text-5xl font-bold mb-4 text-text-light-primary">50+ Models, One Platform</h2>
+            <p class="text-xl text-text-light-tertiary max-w-2xl mx-auto">Access the world's most powerful AI models through a single interface</p>
+        </div>
+        
+        <div class="overflow-hidden mb-16">
+            <div class="flex space-x-12 animate-marquee">
+                <div class="flex space-x-12 opacity-30">
+                    <i class="fa-solid fa-brain text-5xl text-text-light-tertiary"></i>
+                    <i class="fa-solid fa-robot text-5xl text-text-light-tertiary"></i>
+                    <i class="fa-solid fa-microchip text-5xl text-text-light-tertiary"></i>
+                    <i class="fa-solid fa-network-wired text-5xl text-text-light-tertiary"></i>
+                    <i class="fa-solid fa-code-branch text-5xl text-text-light-tertiary"></i>
+                    <i class="fa-solid fa-layer-group text-5xl text-text-light-tertiary"></i>
+                </div>
+                <div class="flex space-x-12 opacity-30">
+                    <i class="fa-solid fa-brain text-5xl text-text-light-tertiary"></i>
+                    <i class="fa-solid fa-robot text-5xl text-text-light-tertiary"></i>
+                    <i class="fa-solid fa-microchip text-5xl text-text-light-tertiary"></i>
+                    <i class="fa-solid fa-network-wired text-5xl text-text-light-tertiary"></i>
+                    <i class="fa-solid fa-code-branch text-5xl text-text-light-tertiary"></i>
+                    <i class="fa-solid fa-layer-group text-5xl text-text-light-tertiary"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-6">
+            <div class="bg-white rounded-xl p-6 border border-gold-primary border-opacity-10 card-hover shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-robot text-2xl text-gold-primary"></i>
+                        <div>
+                            <h4 class="font-semibold text-text-light-secondary">GPT-4o</h4>
+                            <p class="text-xs text-text-light-muted">UX Pilot AI</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-gold-primary bg-opacity-10 text-gold-primary px-3 py-1 rounded-full">5 credits</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs bg-bg-light-tertiary text-text-light-tertiary px-2 py-1 rounded">Reasoning</span>
+                    <span class="text-xs bg-bg-light-tertiary text-text-light-tertiary px-2 py-1 rounded">Fast</span>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 border border-gold-primary border-opacity-10 card-hover shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-brain text-2xl text-gold-primary"></i>
+                        <div>
+                            <h4 class="font-semibold text-text-light-secondary">UX Pilot 3.5 Sonnet</h4>
+                            <p class="text-xs text-text-light-muted">UX Pilot AI</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-gold-primary bg-opacity-10 text-gold-primary px-3 py-1 rounded-full">8 credits</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs bg-bg-light-tertiary text-text-light-tertiary px-2 py-1 rounded">Writing</span>
+                    <span class="text-xs bg-bg-light-tertiary text-text-light-tertiary px-2 py-1 rounded">Code</span>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 border border-gold-primary border-opacity-10 card-hover shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-gem text-2xl text-gold-primary"></i>
+                        <div>
+                            <h4 class="font-semibold text-text-light-secondary">Gemini 1.5 Pro</h4>
+                            <p class="text-xs text-text-light-muted">Google</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-gold-primary bg-opacity-10 text-gold-primary px-3 py-1 rounded-full">6 credits</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs bg-bg-light-tertiary text-text-light-tertiary px-2 py-1 rounded">Analysis</span>
+                    <span class="text-xs bg-bg-light-tertiary text-text-light-tertiary px-2 py-1 rounded">Long Context</span>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 border border-gold-primary border-opacity-10 card-hover shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-dragon text-2xl text-gold-primary"></i>
+                        <div>
+                            <h4 class="font-semibold text-text-light-secondary">Llama 3.1 405B</h4>
+                            <p class="text-xs text-text-light-muted">Meta</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-gold-primary bg-opacity-10 text-gold-primary px-3 py-1 rounded-full">4 credits</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs bg-bg-light-tertiary text-text-light-tertiary px-2 py-1 rounded">Open Source</span>
+                    <span class="text-xs bg-bg-light-tertiary text-text-light-tertiary px-2 py-1 rounded">Powerful</span>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 border border-gold-primary border-opacity-10 card-hover shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-image text-2xl text-gold-primary"></i>
+                        <div>
+                            <h4 class="font-semibold text-text-light-secondary">DALL-E 3</h4>
+                            <p class="text-xs text-text-light-muted">UX Pilot AI</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-gold-primary bg-opacity-10 text-gold-primary px-3 py-1 rounded-full">12 credits</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs bg-bg-light-tertiary text-text-light-tertiary px-2 py-1 rounded">Image Gen</span>
+                    <span class="text-xs bg-bg-light-tertiary text-text-light-tertiary px-2 py-1 rounded">Creative</span>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 border border-gold-primary border-opacity-10 card-hover shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-palette text-2xl text-gold-primary"></i>
+                        <div>
+                            <h4 class="font-semibold text-text-light-secondary">Stable Diffusion XL</h4>
+                            <p class="text-xs text-text-light-muted">Stability AI</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-gold-primary bg-opacity-10 text-gold-primary px-3 py-1 rounded-full">8 credits</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs bg-bg-light-tertiary text-text-light-tertiary px-2 py-1 rounded">Image Gen</span>
+                    <span class="text-xs bg-bg-light-tertiary text-text-light-tertiary px-2 py-1 rounded">Flexible</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="pricing" class="py-24 bg-bg-light-primary">
+    <div class="max-w-[1280px] mx-auto px-20">
+        <div class="text-center mb-16">
+            <h2 class="font-display text-5xl font-bold mb-4 text-text-light-primary">Simple, Transparent Pricing</h2>
+            <p class="text-xl text-text-light-tertiary max-w-2xl mx-auto mb-8">Choose the plan that fits your needs. All plans include access to 50+ AI models.</p>
+            
+            <div class="inline-flex items-center bg-white rounded-xl p-1 border border-gold-primary border-opacity-10 shadow-sm">
+                <button class="px-6 py-2 bg-gold-primary text-white rounded-lg font-medium">Monthly</button>
+                <button class="px-6 py-2 text-text-light-secondary font-medium">Annual <span class="text-xs text-gold-primary ml-1">(Save 20%)</span></button>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-4 gap-6">
+            <div class="bg-white rounded-2xl p-8 border border-gold-primary border-opacity-10 shadow-sm">
+                <h3 class="font-display text-2xl font-bold mb-2 text-text-light-primary">Free</h3>
+                <div class="mb-6">
+                    <span class="text-5xl font-bold text-text-light-primary">$0</span>
+                    <span class="text-text-light-muted">/forever</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-gold-primary mt-1"></i>
+                        <span class="text-sm text-text-light-tertiary">3,000 daily credits</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-gold-primary mt-1"></i>
+                        <span class="text-sm text-text-light-tertiary">3 models access</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-gold-primary mt-1"></i>
+                        <span class="text-sm text-text-light-tertiary">Basic chat features</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-gold-primary mt-1"></i>
+                        <span class="text-sm text-text-light-tertiary">Community support</span>
+                    </li>
+                </ul>
+                <button class="w-full py-3 bg-bg-light-tertiary text-text-light-secondary rounded-xl font-semibold hover:bg-bg-light-elevated transition-colors">Get Started</button>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-8 border border-gold-primary border-opacity-10 shadow-sm">
+                <h3 class="font-display text-2xl font-bold mb-2 text-text-light-primary">Starter</h3>
+                <div class="mb-6">
+                    <span class="text-5xl font-bold text-text-light-primary">$9.99</span>
+                    <span class="text-text-light-muted">/month</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-gold-primary mt-1"></i>
+                        <span class="text-sm text-text-light-tertiary">50,000 monthly credits</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-gold-primary mt-1"></i>
+                        <span class="text-sm text-text-light-tertiary">All 50+ models</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-gold-primary mt-1"></i>
+                        <span class="text-sm text-text-light-tertiary">Code & Research modes</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-gold-primary mt-1"></i>
+                        <span class="text-sm text-text-light-tertiary">Email support</span>
+                    </li>
+                </ul>
+                <button class="w-full py-3 bg-bg-light-tertiary text-text-light-secondary rounded-xl font-semibold hover:bg-bg-light-elevated transition-colors">Get Started</button>
+            </div>
+            
+            <div class="bg-gradient-to-b from-gold-primary to-gold-dark rounded-2xl p-8 relative overflow-hidden shadow-xl">
+                <div class="absolute top-4 right-4 bg-white text-gold-dark text-xs font-bold px-3 py-1 rounded-full">MOST POPULAR</div>
+                <h3 class="font-display text-2xl font-bold mb-2 text-white">Pro</h3>
+                <div class="mb-6">
+                    <span class="text-5xl font-bold text-white">$29.99</span>
+                    <span class="text-white text-opacity-80">/month</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-white mt-1"></i>
+                        <span class="text-sm text-white text-opacity-90">200,000 monthly credits</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-white mt-1"></i>
+                        <span class="text-sm text-white text-opacity-90">All 50+ models</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-white mt-1"></i>
+                        <span class="text-sm text-white text-opacity-90">API access</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-white mt-1"></i>
+                        <span class="text-sm text-white text-opacity-90">Priority support</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-white mt-1"></i>
+                        <span class="text-sm text-white text-opacity-90">Advanced features</span>
+                    </li>
+                </ul>
+                <button class="w-full py-3 bg-white text-gold-dark rounded-xl font-semibold hover:bg-opacity-90 transition-colors">Get Started</button>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-8 border border-gold-primary border-opacity-10 shadow-sm">
+                <h3 class="font-display text-2xl font-bold mb-2 text-text-light-primary">Team</h3>
+                <div class="mb-6">
+                    <span class="text-5xl font-bold text-text-light-primary">$49.99</span>
+                    <span class="text-text-light-muted">/user/mo</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-gold-primary mt-1"></i>
+                        <span class="text-sm text-text-light-tertiary">500,000 monthly credits</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-gold-primary mt-1"></i>
+                        <span class="text-sm text-text-light-tertiary">Everything in Pro</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-gold-primary mt-1"></i>
+                        <span class="text-sm text-text-light-tertiary">SSO integration</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-gold-primary mt-1"></i>
+                        <span class="text-sm text-text-light-tertiary">Admin dashboard</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fa-solid fa-check text-gold-primary mt-1"></i>
+                        <span class="text-sm text-text-light-tertiary">Dedicated support</span>
+                    </li>
+                </ul>
+                <button class="w-full py-3 bg-bg-light-tertiary text-text-light-secondary rounded-xl font-semibold hover:bg-bg-light-elevated transition-colors">Contact Sales</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="testimonials" class="py-24 bg-bg-light-secondary">
+    <div class="max-w-[1280px] mx-auto px-20">
+        <div class="text-center mb-16">
+            <h2 class="font-display text-5xl font-bold mb-4 text-text-light-primary">Loved by Thousands</h2>
+            <p class="text-xl text-text-light-tertiary max-w-2xl mx-auto">See what our users are saying about Euron Chat</p>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl p-8 border border-gold-primary border-opacity-10 shadow-sm">
+                <div class="text-gold-primary text-5xl mb-4">"</div>
+                <p class="text-text-light-secondary mb-6 leading-relaxed">Euron Chat has completely changed how I work with AI. Having GPT-4 and UX Pilot in one place with intelligent routing saves me hours every week.</p>
+                <div class="flex items-center space-x-4">
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="Sarah Chen" class="w-12 h-12 rounded-full">
+                    <div>
+                        <p class="font-semibold text-text-light-secondary">Sarah Chen</p>
+                        <p class="text-sm text-text-light-muted">Senior Developer, Stripe</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-8 border border-gold-primary border-opacity-10 shadow-sm">
+                <div class="text-gold-primary text-5xl mb-4">"</div>
+                <p class="text-text-light-secondary mb-6 leading-relaxed">The Research mode is a game-changer. I can fact-check and cite sources instantly. It's become essential for my academic work.</p>
+                <div class="flex items-center space-x-4">
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="Marcus Johnson" class="w-12 h-12 rounded-full">
+                    <div>
+                        <p class="font-semibold text-text-light-secondary">Marcus Johnson</p>
+                        <p class="text-sm text-text-light-muted">Research Lead, Stanford</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-8 border border-gold-primary border-opacity-10 shadow-sm">
+                <div class="text-gold-primary text-5xl mb-4">"</div>
+                <p class="text-text-light-secondary mb-6 leading-relaxed">Finally, a platform that makes AI accessible for our entire team. The unified credits and transparent pricing are exactly what we needed.</p>
+                <div class="flex items-center space-x-4">
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-6.jpg" alt="Emily Rodriguez" class="w-12 h-12 rounded-full">
+                    <div>
+                        <p class="font-semibold text-text-light-secondary">Emily Rodriguez</p>
+                        <p class="text-sm text-text-light-muted">Product Manager, Airbnb</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="faq" class="py-24 bg-bg-light-primary">
+    <div class="max-w-[1280px] mx-auto px-20">
+        <div class="text-center mb-16">
+            <h2 class="font-display text-5xl font-bold mb-4 text-text-light-primary">Frequently Asked Questions</h2>
+            <p class="text-xl text-text-light-tertiary max-w-2xl mx-auto">Everything you need to know about Euron Chat</p>
+        </div>
+        
+        <div class="max-w-3xl mx-auto space-y-4">
+            <div class="bg-white rounded-xl border border-gold-primary border-opacity-10 overflow-hidden shadow-sm">
+                <button class="w-full px-8 py-6 flex items-center justify-between text-left hover:bg-bg-light-secondary transition-colors">
+                    <span class="font-semibold text-text-light-secondary">How do credits work?</span>
+                    <i class="fa-solid fa-chevron-down text-text-light-muted"></i>
+                </button>
+                <div class="px-8 pb-6 text-text-light-tertiary">
+                    Credits are our universal currency for all AI models. Different models cost different amounts of credits per request. You can see the exact cost before sending each message.
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl border border-gold-primary border-opacity-10 shadow-sm">
+                <button class="w-full px-8 py-6 flex items-center justify-between text-left hover:bg-bg-light-secondary transition-colors">
+                    <span class="font-semibold text-text-light-secondary">Can I use my own API keys?</span>
+                    <i class="fa-solid fa-chevron-down text-text-light-muted"></i>
+                </button>
+            </div>
+            
+            <div class="bg-white rounded-xl border border-gold-primary border-opacity-10 shadow-sm">
+                <button class="w-full px-8 py-6 flex items-center justify-between text-left hover:bg-bg-light-secondary transition-colors">
+                    <span class="font-semibold text-text-light-secondary">Is my data secure?</span>
+                    <i class="fa-solid fa-chevron-down text-text-light-muted"></i>
+                </button>
+            </div>
+            
+            <div class="bg-white rounded-xl border border-gold-primary border-opacity-10 shadow-sm">
+                <button class="w-full px-8 py-6 flex items-center justify-between text-left hover:bg-bg-light-secondary transition-colors">
+                    <span class="font-semibold text-text-light-secondary">What's the difference between modes?</span>
+                    <i class="fa-solid fa-chevron-down text-text-light-muted"></i>
+                </button>
+            </div>
+            
+            <div class="bg-white rounded-xl border border-gold-primary border-opacity-10 shadow-sm">
+                <button class="w-full px-8 py-6 flex items-center justify-between text-left hover:bg-bg-light-secondary transition-colors">
+                    <span class="font-semibold text-text-light-secondary">Do you offer enterprise plans?</span>
+                    <i class="fa-solid fa-chevron-down text-text-light-muted"></i>
+                </button>
+            </div>
+            
+            <div class="bg-white rounded-xl border border-gold-primary border-opacity-10 shadow-sm">
+                <button class="w-full px-8 py-6 flex items-center justify-between text-left hover:bg-bg-light-secondary transition-colors">
+                    <span class="font-semibold text-text-light-secondary">Can I export my conversations?</span>
+                    <i class="fa-solid fa-chevron-down text-text-light-muted"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="cta" class="py-24 bg-gradient-to-br from-gold-dark via-gold-primary to-gold-light relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+    </div>
+    
+    <div class="max-w-[1280px] mx-auto px-20 text-center relative z-10">
+        <h2 class="font-display text-6xl font-bold text-white mb-6">Ready to experience the future of AI?</h2>
+        <p class="text-2xl text-white text-opacity-90 mb-12 max-w-3xl mx-auto">Join 10,000+ users who've simplified their AI workflow</p>
+        
+        <div class="flex items-center justify-center space-x-4 mb-8">
+            <input type="email" placeholder="Enter your email" class="w-96 h-14 px-6 rounded-xl bg-white text-text-light-primary placeholder-text-light-muted focus:outline-none focus:ring-2 focus:ring-white shadow-lg">
+            <button class="h-14 px-8 bg-text-light-primary text-white font-semibold rounded-xl hover:bg-text-light-secondary transition-colors shadow-lg">Get Started Free</button>
+        </div>
+        
+        <p class="text-sm text-white text-opacity-80">No credit card required • 3,000 free credits daily</p>
+    </div>
+</section>
+
+<footer id="footer" class="bg-bg-light-secondary border-t border-gold-primary border-opacity-10 py-16">
+    <div class="max-w-[1280px] mx-auto px-20">
+        <div class="grid grid-cols-4 gap-12 mb-12">
+            <div>
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="w-10 h-10 gradient-gold rounded-lg flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-brain text-white"></i>
+                    </div>
+                    <span class="font-display text-xl font-bold text-gold-primary">Euron</span>
+                </div>
+                <p class="text-text-light-tertiary text-sm mb-6">The intelligent AI platform</p>
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-text-light-tertiary hover:text-gold-primary hover:bg-bg-light-tertiary transition-colors border border-gold-primary border-opacity-10">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-text-light-tertiary hover:text-gold-primary hover:bg-bg-light-tertiary transition-colors border border-gold-primary border-opacity-10">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-text-light-tertiary hover:text-gold-primary hover:bg-bg-light-tertiary transition-colors border border-gold-primary border-opacity-10">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-semibold text-text-light-secondary mb-4">Product</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-text-light-tertiary hover:text-gold-primary transition-colors text-sm">Features</a></li>
+                    <li><a href="#" class="text-text-light-tertiary hover:text-gold-primary transition-colors text-sm">Pricing</a></li>
+                    <li><a href="#" class="text-text-light-tertiary hover:text-gold-primary transition-colors text-sm">API</a></li>
+                    <li><a href="#" class="text-text-light-tertiary hover:text-gold-primary transition-colors text-sm">Changelog</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="font-semibold text-text-light-secondary mb-4">Resources</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-text-light-tertiary hover:text-gold-primary transition-colors text-sm">Documentation</a></li>
+                    <li><a href="#" class="text-text-light-tertiary hover:text-gold-primary transition-colors text-sm">Blog</a></li>
+                    <li><a href="#" class="text-text-light-tertiary hover:text-gold-primary transition-colors text-sm">Status</a></li>
+                    <li><a href="#" class="text-text-light-tertiary hover:text-gold-primary transition-colors text-sm">Community</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="font-semibold text-text-light-secondary mb-4">Company</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-text-light-tertiary hover:text-gold-primary transition-colors text-sm">About</a></li>
+                    <li><a href="#" class="text-text-light-tertiary hover:text-gold-primary transition-colors text-sm">Careers</a></li>
+                    <li><a href="#" class="text-text-light-tertiary hover:text-gold-primary transition-colors text-sm">Contact</a></li>
+                    <li><a href="#" class="text-text-light-tertiary hover:text-gold-primary transition-colors text-sm">Press</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="border-t border-gold-primary border-opacity-10 pt-8 flex items-center justify-between">
+            <p class="text-text-light-muted text-sm">© 2026 Euron. All rights reserved.</p>
+            <div class="flex items-center space-x-6">
+                <a href="#" class="text-text-light-muted hover:text-gold-primary transition-colors text-sm">Privacy Policy</a>
+                <a href="#" class="text-text-light-muted hover:text-gold-primary transition-colors text-sm">Terms of Service</a>
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-shield-halved text-gold-primary text-sm"></i>
+                    <span class="text-text-light-muted text-sm">SOC 2 Certified</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f0f0f5; }
+        ::-webkit-scrollbar-thumb { background: #c9b037; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9a8429; }
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        
+        .gradient-gold {
+            background: linear-gradient(135deg, #c9b037 0%, #e8d48b 50%, #c9b037 100%);
+        }
+        
+        .nav-item {
+            transition: all 0.2s;
+        }
+        
+        .nav-item:hover {
+            background: #f0f0f5;
+        }
+        
+        .nav-item.active {
+            background: rgba(201, 176, 55, 0.1);
+            color: #c9b037;
+            border-left: 3px solid #c9b037;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bg-primary': '#ffffff',
+                        'bg-secondary': '#f8f8fc',
+                        'bg-tertiary': '#f0f0f5',
+                        'bg-elevated': '#e8e8f0',
+                        'gold-primary': '#c9b037',
+                        'gold-light': '#e8d48b',
+                        'gold-dark': '#9a8429',
+                        'silver': '#c0c0c0',
+                        'chrome': '#e8e8e8',
+                        'platinum': '#a8a8b8',
+                        'text-primary': '#1a1a2e',
+                        'text-secondary': '#2a2a3e',
+                        'text-tertiary': '#5a5a6e',
+                        'text-muted': '#8a8a9e',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bg-secondary text-text-primary overflow-hidden">
+
+<div id="admin-interface" class="flex h-[1024px] w-[1440px] mx-auto">
+    
+    <aside id="left-navigation" class="w-[260px] bg-white border-r border-gray-200 flex flex-col">
+        
+        <div id="nav-header" class="h-16 px-6 flex items-center border-b border-gray-200">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 gradient-gold rounded-lg flex items-center justify-center">
+                    <i class="fa-solid fa-brain text-white text-base"></i>
+                </div>
+                <div>
+                    <div class="font-display text-lg font-bold text-gold-dark">Euron</div>
+                    <div class="text-xs text-text-muted">Admin Portal</div>
+                </div>
+            </div>
+        </div>
+        
+        <nav id="main-navigation" class="flex-1 overflow-y-auto py-4">
+            
+            <div class="px-3 mb-6">
+                <div class="text-xs font-semibold text-text-muted uppercase tracking-wider px-3 mb-2">Overview</div>
+                <div class="space-y-1">
+                    <a href="#" class="nav-item active flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium">
+                        <i class="fa-solid fa-chart-line w-5 text-base"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary">
+                        <i class="fa-solid fa-chart-pie w-5 text-base"></i>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="#" class="nav-item flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary">
+                        <i class="fa-solid fa-bell w-5 text-base"></i>
+                        <span>Notifications</span>
+                        <span class="ml-auto bg-gold-primary text-white text-xs font-semibold px-2 py-0.5 rounded-full">12</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="px-3 mb-6">
+                <div class="text-xs font-semibold text-text-muted uppercase tracking-wider px-3 mb-2">Management</div>
+                <div class="space-y-1">
+                    <a href="#" class="nav-item flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary">
+                        <i class="fa-solid fa-users w-5 text-base"></i>
+                        <span>Users</span>
+                    </a>
+                    <a href="#" class="nav-item flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary">
+                        <i class="fa-solid fa-comments w-5 text-base"></i>
+                        <span>Conversations</span>
+                    </a>
+                    <a href="#" class="nav-item flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary">
+                        <i class="fa-solid fa-brain w-5 text-base"></i>
+                        <span>AI Models</span>
+                    </a>
+                    <a href="#" class="nav-item flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary">
+                        <i class="fa-solid fa-bolt w-5 text-base"></i>
+                        <span>Credits</span>
+                    </a>
+                    <a href="#" class="nav-item flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary">
+                        <i class="fa-solid fa-tags w-5 text-base"></i>
+                        <span>Subscriptions</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="px-3 mb-6">
+                <div class="text-xs font-semibold text-text-muted uppercase tracking-wider px-3 mb-2">Content</div>
+                <div class="space-y-1">
+                    <a href="#" class="nav-item flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary">
+                        <i class="fa-solid fa-file-lines w-5 text-base"></i>
+                        <span>Templates</span>
+                    </a>
+                    <a href="#" class="nav-item flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary">
+                        <i class="fa-solid fa-book w-5 text-base"></i>
+                        <span>Knowledge Base</span>
+                    </a>
+                    <a href="#" class="nav-item flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary">
+                        <i class="fa-solid fa-shield-halved w-5 text-base"></i>
+                        <span>Moderation</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="px-3 mb-6">
+                <div class="text-xs font-semibold text-text-muted uppercase tracking-wider px-3 mb-2">System</div>
+                <div class="space-y-1">
+                    <a href="#" class="nav-item flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary">
+                        <i class="fa-solid fa-sliders w-5 text-base"></i>
+                        <span>Settings</span>
+                    </a>
+                    <a href="#" class="nav-item flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary">
+                        <i class="fa-solid fa-key w-5 text-base"></i>
+                        <span>API Keys</span>
+                    </a>
+                    <a href="#" class="nav-item flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary">
+                        <i class="fa-solid fa-clock-rotate-left w-5 text-base"></i>
+                        <span>Audit Logs</span>
+                    </a>
+                    <a href="#" class="nav-item flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary">
+                        <i class="fa-solid fa-life-ring w-5 text-base"></i>
+                        <span>Support</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+        
+        <div id="nav-footer" class="p-4 border-t border-gray-200">
+            <div class="bg-gradient-to-br from-gold-primary/10 to-gold-light/10 rounded-lg p-3 border border-gold-primary/20">
+                <div class="flex items-center space-x-2 mb-2">
+                    <i class="fa-solid fa-crown text-gold-primary text-sm"></i>
+                    <span class="text-xs font-semibold text-text-primary">System Status</span>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                    <span class="text-text-tertiary">All systems operational</span>
+                    <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </aside>
+    
+    <div id="main-wrapper" class="flex-1 flex flex-col bg-bg-secondary">
+        
+        <header id="top-header" class="h-16 bg-white border-b border-gray-200 px-8 flex items-center justify-between">
+            <div class="flex items-center space-x-6">
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fa-solid fa-search text-text-muted text-sm"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        placeholder="Search users, conversations, settings..."
+                        class="w-80 h-10 bg-bg-tertiary border border-gray-200 rounded-lg pl-10 pr-4 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-gold-primary transition-all"
+                    />
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button class="relative w-10 h-10 flex items-center justify-center text-text-tertiary hover:text-text-primary hover:bg-bg-tertiary rounded-lg transition-all">
+                    <i class="fa-solid fa-bell text-lg"></i>
+                    <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-gold-primary rounded-full"></span>
+                </button>
+                
+                <button class="w-10 h-10 flex items-center justify-center text-text-tertiary hover:text-text-primary hover:bg-bg-tertiary rounded-lg transition-all">
+                    <i class="fa-solid fa-gear text-lg"></i>
+                </button>
+                
+                <div class="w-px h-6 bg-gray-200"></div>
+                
+                <button class="flex items-center space-x-3 hover:bg-bg-tertiary rounded-lg px-3 py-2 transition-all">
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="Admin" class="w-9 h-9 rounded-full border-2 border-gold-primary" />
+                    <div class="text-left">
+                        <div class="text-sm font-semibold text-text-primary">Admin User</div>
+                        <div class="text-xs text-text-tertiary">Super Admin</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-text-muted text-xs"></i>
+                </button>
+            </div>
+        </header>
+        
+        <div id="breadcrumb-bar" class="h-10 bg-white border-b border-gray-200 px-8 flex items-center justify-between">
+            <div class="flex items-center space-x-2 text-sm">
+                <a href="#" class="text-text-tertiary hover:text-text-primary transition-colors">Home</a>
+                <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+                <span class="text-text-primary font-medium">Dashboard</span>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+                <button class="h-8 px-3 bg-white border border-gray-200 text-text-secondary hover:bg-bg-tertiary rounded-lg text-xs font-medium transition-all flex items-center space-x-1.5">
+                    <i class="fa-solid fa-download text-xs"></i>
+                    <span>Export</span>
+                </button>
+                <button class="h-8 px-3 gradient-gold text-white rounded-lg text-xs font-medium transition-all flex items-center space-x-1.5 shadow-sm">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                    <span>New User</span>
+                </button>
+            </div>
+        </div>
+        
+        <main id="main-content" class="flex-1 overflow-y-auto p-8">
+            
+            <div id="dashboard-header" class="mb-8">
+                <h1 class="font-display text-3xl font-bold text-text-primary mb-2">Dashboard Overview</h1>
+                <p class="text-text-secondary">Monitor system performance and user activity in real-time</p>
+            </div>
+            
+            <div id="stats-grid" class="grid grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-users text-blue-600 text-xl"></i>
+                        </div>
+                        <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded">+12.5%</span>
+                    </div>
+                    <div class="text-2xl font-bold text-text-primary mb-1">24,583</div>
+                    <div class="text-sm text-text-tertiary">Total Users</div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-comments text-purple-600 text-xl"></i>
+                        </div>
+                        <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded">+8.3%</span>
+                    </div>
+                    <div class="text-2xl font-bold text-text-primary mb-1">1.2M</div>
+                    <div class="text-sm text-text-tertiary">Conversations</div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-gold-primary/10 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-bolt text-gold-primary text-xl"></i>
+                        </div>
+                        <span class="text-xs font-medium text-red-600 bg-red-50 px-2 py-1 rounded">-3.2%</span>
+                    </div>
+                    <div class="text-2xl font-bold text-text-primary mb-1">45.2M</div>
+                    <div class="text-sm text-text-tertiary">Credits Used</div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-dollar-sign text-green-600 text-xl"></i>
+                        </div>
+                        <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded">+15.7%</span>
+                    </div>
+                    <div class="text-2xl font-bold text-text-primary mb-1">$128.4K</div>
+                    <div class="text-sm text-text-tertiary">Monthly Revenue</div>
+                </div>
+            </div>
+            
+            <div id="charts-section" class="grid grid-cols-2 gap-6 mb-8">
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-text-primary">User Growth</h3>
+                        <select class="h-9 px-3 bg-bg-tertiary border border-gray-200 rounded-lg text-sm text-text-primary focus:outline-none focus:border-gold-primary">
+                            <option>Last 7 days</option>
+                            <option>Last 30 days</option>
+                            <option>Last 90 days</option>
+                        </select>
+                    </div>
+                    <div id="user-growth-chart" style="height: 280px;"></div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-text-primary">Conversation Distribution</h3>
+                        <button class="text-sm text-text-tertiary hover:text-text-primary transition-colors">View All</button>
+                    </div>
+                    <div id="conversation-pie-chart" style="height: 280px;"></div>
+                </div>
+            </div>
+            
+            <div id="tables-section" class="grid grid-cols-1 gap-6">
+                <div class="bg-white rounded-xl border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-semibold text-text-primary">Recent Users</h3>
+                            <div class="flex items-center space-x-3">
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fa-solid fa-search text-text-muted text-xs"></i>
+                                    </div>
+                                    <input 
+                                        type="text" 
+                                        placeholder="Search users..."
+                                        class="w-64 h-9 bg-bg-tertiary border border-gray-200 rounded-lg pl-9 pr-3 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-gold-primary transition-all"
+                                    />
+                                </div>
+                                <button class="h-9 px-3 bg-bg-tertiary border border-gray-200 text-text-secondary hover:bg-bg-elevated rounded-lg text-sm font-medium transition-all">
+                                    <i class="fa-solid fa-filter text-xs mr-1.5"></i>Filter
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-bg-secondary border-b border-gray-200">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-text-tertiary uppercase tracking-wider">User</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-text-tertiary uppercase tracking-wider">Email</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-text-tertiary uppercase tracking-wider">Plan</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-text-tertiary uppercase tracking-wider">Credits</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-text-tertiary uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-text-tertiary uppercase tracking-wider">Joined</th>
+                                    <th class="px-6 py-3 text-right text-xs font-semibold text-text-tertiary uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr class="hover:bg-bg-secondary transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-1.jpg" alt="User" class="w-9 h-9 rounded-full" />
+                                            <div>
+                                                <div class="text-sm font-medium text-text-primary">Sarah Johnson</div>
+                                                <div class="text-xs text-text-tertiary">ID: USR-1234</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-text-secondary">sarah.j@example.com</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2.5 py-1 bg-gold-primary/10 text-gold-dark text-xs font-semibold rounded-full">Pro</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm font-medium text-text-primary">12,450</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">Active</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-text-tertiary">Jan 15, 2024</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-text-tertiary hover:text-text-primary transition-colors">
+                                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-bg-secondary transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-3.jpg" alt="User" class="w-9 h-9 rounded-full" />
+                                            <div>
+                                                <div class="text-sm font-medium text-text-primary">Michael Chen</div>
+                                                <div class="text-xs text-text-tertiary">ID: USR-1235</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-text-secondary">m.chen@example.com</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2.5 py-1 bg-purple-100 text-purple-700 text-xs font-semibold rounded-full">Enterprise</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm font-medium text-text-primary">48,920</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">Active</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-text-tertiary">Jan 12, 2024</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-text-tertiary hover:text-text-primary transition-colors">
+                                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-bg-secondary transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="User" class="w-9 h-9 rounded-full" />
+                                            <div>
+                                                <div class="text-sm font-medium text-text-primary">Emma Davis</div>
+                                                <div class="text-xs text-text-tertiary">ID: USR-1236</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-text-secondary">emma.d@example.com</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2.5 py-1 bg-blue-100 text-blue-700 text-xs font-semibold rounded-full">Free</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm font-medium text-text-primary">2,340</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">Active</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-text-tertiary">Jan 10, 2024</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-text-tertiary hover:text-text-primary transition-colors">
+                                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-bg-secondary transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-8.jpg" alt="User" class="w-9 h-9 rounded-full" />
+                                            <div>
+                                                <div class="text-sm font-medium text-text-primary">James Wilson</div>
+                                                <div class="text-xs text-text-tertiary">ID: USR-1237</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-text-secondary">j.wilson@example.com</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2.5 py-1 bg-gold-primary/10 text-gold-dark text-xs font-semibold rounded-full">Pro</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm font-medium text-text-primary">8,750</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2.5 py-1 bg-yellow-100 text-yellow-700 text-xs font-semibold rounded-full">Suspended</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-text-tertiary">Jan 08, 2024</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-text-tertiary hover:text-text-primary transition-colors">
+                                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-bg-secondary transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-6.jpg" alt="User" class="w-9 h-9 rounded-full" />
+                                            <div>
+                                                <div class="text-sm font-medium text-text-primary">Olivia Martinez</div>
+                                                <div class="text-xs text-text-tertiary">ID: USR-1238</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-text-secondary">olivia.m@example.com</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2.5 py-1 bg-purple-100 text-purple-700 text-xs font-semibold rounded-full">Enterprise</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm font-medium text-text-primary">35,680</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">Active</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-text-tertiary">Jan 05, 2024</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-text-tertiary hover:text-text-primary transition-colors">
+                                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+                        <div class="text-sm text-text-tertiary">Showing 1 to 5 of 24,583 users</div>
+                        <div class="flex items-center space-x-2">
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded-lg text-text-tertiary hover:bg-bg-tertiary transition-all disabled:opacity-50" disabled>
+                                <i class="fa-solid fa-chevron-left text-xs"></i>
+                            </button>
+                            <button class="w-8 h-8 flex items-center justify-center bg-gold-primary text-white rounded-lg font-medium text-sm">1</button>
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded-lg text-text-secondary hover:bg-bg-tertiary transition-all">2</button>
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded-lg text-text-secondary hover:bg-bg-tertiary transition-all">3</button>
+                            <span class="text-text-muted">...</span>
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded-lg text-text-secondary hover:bg-bg-tertiary transition-all">4917</button>
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded-lg text-text-tertiary hover:bg-bg-tertiary transition-all">
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.plot.ly/plotly-3.1.1.min.js"></script>
+<script>
+window.addEventListener('load', function() {
+    try {
+        const userGrowthData = [{
+            type: 'scatter',
+            mode: 'lines',
+            x: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            y: [3420, 3680, 3950, 4120, 4580, 4820, 5240],
+            line: { color: '#c9b037', width: 3 },
+            fill: 'tozeroy',
+            fillcolor: 'rgba(201, 176, 55, 0.1)'
+        }];
+        
+        const userGrowthLayout = {
+            title: { text: '', font: { size: 0 } },
+            xaxis: { title: '', showgrid: false },
+            yaxis: { title: 'New Users', showgrid: true, gridcolor: '#f0f0f5' },
+            margin: { t: 20, r: 20, b: 40, l: 60 },
+            plot_bgcolor: '#ffffff',
+            paper_bgcolor: '#ffffff',
+            showlegend: false
+        };
+        
+        Plotly.newPlot('user-growth-chart', userGrowthData, userGrowthLayout, {responsive: true, displayModeBar: false, displaylogo: false});
+        
+        const conversationPieData = [{
+            type: 'pie',
+            labels: ['Chat Mode', 'Code Mode', 'Research Mode', 'Image Mode'],
+            values: [45, 30, 18, 7],
+            marker: {
+                colors: ['#c9b037', '#22d3ee', '#a78bfa', '#f472b6']
+            },
+            textinfo: 'label+percent',
+            textposition: 'inside',
+            hoverinfo: 'label+value+percent'
+        }];
+        
+        const conversationPieLayout = {
+            title: { text: '', font: { size: 0 } },
+            margin: { t: 20, r: 20, b: 20, l: 20 },
+            plot_bgcolor: '#ffffff',
+            paper_bgcolor: '#ffffff',
+            showlegend: true,
+            legend: { orientation: 'v', x: 1, y: 0.5 }
+        };
+        
+        Plotly.newPlot('conversation-pie-chart', conversationPieData, conversationPieLayout, {responsive: true, displayModeBar: false, displaylogo: false});
+        
+    } catch(e) {
+        console.error('Chart rendering error:', e);
+    }
+});
+
+document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+    });
+});
+</script>
+
+</body>
+</html>

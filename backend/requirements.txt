@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+sqlalchemy
+langgraph
+langchain
+langchain-core
+pydantic
+python-dotenv
+asyncpg
+psycopg2-binary
+requests
+langchain-openai
+langchain-anthropic
+langchain-google-genai

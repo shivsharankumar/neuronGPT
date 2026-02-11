@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        
+        @keyframes mesh-gradient {
+            0%, 100% { transform: translate(0%, 0%) scale(1); }
+            33% { transform: translate(10%, -5%) scale(1.1); }
+            66% { transform: translate(-5%, 5%) scale(0.95); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        
+        .animate-mesh {
+            animation: mesh-gradient 15s ease-in-out infinite;
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .animate-pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+        
+        .gradient-gold {
+            background: linear-gradient(135deg, #c9b037 0%, #e8d48b 50%, #c9b037 100%);
+        }
+        
+        .gradient-shimmer {
+            background: linear-gradient(90deg, #9a8429 0%, #c9b037 25%, #e8d48b 50%, #c9b037 75%, #9a8429 100%);
+            background-size: 2000px 100%;
+            animation: shimmer 3s linear infinite;
+        }
+        
+        .glass-effect-light {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(201, 176, 55, 0.2);
+        }
+        
+        .input-glow:focus {
+            box-shadow: 0 0 0 3px rgba(201, 176, 55, 0.15);
+        }
+        
+        .mesh-bg-light {
+            background: radial-gradient(circle at 20% 50%, rgba(201, 176, 55, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(192, 192, 192, 0.06) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(168, 168, 184, 0.05) 0%, transparent 50%);
+        }
+        
+        .neural-node-light {
+            width: 8px;
+            height: 8px;
+            background: #c9b037;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(201, 176, 55, 0.4);
+        }
+        
+        .neural-line-light {
+            stroke: rgba(201, 176, 55, 0.25);
+            stroke-width: 1;
+        }
+        
+        @keyframes node-pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.6; }
+        }
+        
+        .animate-node-pulse {
+            animation: node-pulse 2s ease-in-out infinite;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bg-primary': '#ffffff',
+                        'bg-secondary': '#f8f8fc',
+                        'bg-tertiary': '#f0f0f5',
+                        'bg-elevated': '#e8e8f0',
+                        'gold-primary': '#c9b037',
+                        'gold-light': '#e8d48b',
+                        'gold-dark': '#9a8429',
+                        'silver': '#c0c0c0',
+                        'chrome': '#e8e8e8',
+                        'platinum': '#a8a8b8',
+                        'text-primary': '#1a1a2e',
+                        'text-secondary': '#2a2a3e',
+                        'text-tertiary': '#5a5a6e',
+                        'text-muted': '#8a8a9e',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bg-primary text-text-primary overflow-x-hidden">
+
+<div id="login-page" class="flex h-[1024px] w-[1440px] mx-auto">
+    
+    <div id="left-showcase-panel" class="w-[864px] relative overflow-hidden mesh-bg-light bg-gradient-to-br from-white via-bg-secondary to-bg-tertiary">
+        <div class="absolute inset-0 animate-mesh opacity-40">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-gold-primary rounded-full blur-3xl opacity-10"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gold-light rounded-full blur-3xl opacity-08"></div>
+        </div>
+        
+        <div class="relative z-10 h-full flex flex-col justify-between p-20">
+            
+            <div id="brand-header" class="flex items-center space-x-3">
+                <div class="w-12 h-12 gradient-gold rounded-lg flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-brain text-white text-xl"></i>
+                </div>
+                <span class="font-display text-3xl font-bold text-gold-dark">Euron</span>
+            </div>
+            
+            <div id="hero-content" class="max-w-2xl">
+                <div class="space-y-6 mb-12">
+                    <h1 class="font-display text-6xl font-bold leading-tight text-text-primary">
+                        Intelligent Conversations,
+                        <span class="gradient-shimmer bg-clip-text text-transparent">Elevated Experience</span>
+                    </h1>
+                    <p class="text-xl text-text-secondary leading-relaxed">
+                        Experience the future of AI interaction with Euron Chat. Sophisticated intelligence meets luxurious design for seamless, powerful conversations.
+                    </p>
+                </div>
+                
+                <div id="feature-highlights" class="grid grid-cols-2 gap-6">
+                    <div class="glass-effect-light rounded-xl p-6 space-y-3 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-10 h-10 rounded-lg bg-gold-primary bg-opacity-15 flex items-center justify-center">
+                            <i class="fa-solid fa-comments text-gold-dark text-lg"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-semibold text-text-primary">Multi-Mode Chat</h3>
+                        <p class="text-sm text-text-tertiary">Seamlessly switch between conversation, code, research, and image modes</p>
+                    </div>
+                    
+                    <div class="glass-effect-light rounded-xl p-6 space-y-3 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-10 h-10 rounded-lg bg-gold-primary bg-opacity-15 flex items-center justify-center">
+                            <i class="fa-solid fa-shield-halved text-gold-dark text-lg"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-semibold text-text-primary">Enterprise Security</h3>
+                        <p class="text-sm text-text-tertiary">Bank-level encryption and privacy controls for your data</p>
+                    </div>
+                    
+                    <div class="glass-effect-light rounded-xl p-6 space-y-3 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-10 h-10 rounded-lg bg-gold-primary bg-opacity-15 flex items-center justify-center">
+                            <i class="fa-solid fa-bolt text-gold-dark text-lg"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-semibold text-text-primary">Lightning Fast</h3>
+                        <p class="text-sm text-text-tertiary">Optimized infrastructure for instant responses</p>
+                    </div>
+                    
+                    <div class="glass-effect-light rounded-xl p-6 space-y-3 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-10 h-10 rounded-lg bg-gold-primary bg-opacity-15 flex items-center justify-center">
+                            <i class="fa-solid fa-sparkles text-gold-dark text-lg"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-semibold text-text-primary">AI Excellence</h3>
+                        <p class="text-sm text-text-tertiary">Powered by state-of-the-art language models</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="neural-visualization" class="relative h-64 animate-float">
+                <svg class="w-full h-full" viewBox="0 0 800 250">
+                    <line class="neural-line-light" x1="100" y1="125" x2="200" y2="80" />
+                    <line class="neural-line-light" x1="100" y1="125" x2="200" y2="125" />
+                    <line class="neural-line-light" x1="100" y1="125" x2="200" y2="170" />
+                    
+                    <line class="neural-line-light" x1="200" y1="80" x2="350" y2="60" />
+                    <line class="neural-line-light" x1="200" y1="80" x2="350" y2="100" />
+                    <line class="neural-line-light" x1="200" y1="125" x2="350" y2="100" />
+                    <line class="neural-line-light" x1="200" y1="125" x2="350" y2="150" />
+                    <line class="neural-line-light" x1="200" y1="170" x2="350" y2="150" />
+                    <line class="neural-line-light" x1="200" y1="170" x2="350" y2="190" />
+                    
+                    <line class="neural-line-light" x1="350" y1="60" x2="500" y2="80" />
+                    <line class="neural-line-light" x1="350" y1="100" x2="500" y2="80" />
+                    <line class="neural-line-light" x1="350" y1="100" x2="500" y2="125" />
+                    <line class="neural-line-light" x1="350" y1="150" x2="500" y2="125" />
+                    <line class="neural-line-light" x1="350" y1="150" x2="500" y2="170" />
+                    <line class="neural-line-light" x1="350" y1="190" x2="500" y2="170" />
+                    
+                    <line class="neural-line-light" x1="500" y1="80" x2="650" y2="100" />
+                    <line class="neural-line-light" x1="500" y1="125" x2="650" y2="100" />
+                    <line class="neural-line-light" x1="500" y1="125" x2="650" y2="150" />
+                    <line class="neural-line-light" x1="500" y1="170" x2="650" y2="150" />
+                    
+                    <line class="neural-line-light" x1="650" y1="100" x2="750" y2="125" />
+                    <line class="neural-line-light" x1="650" y1="150" x2="750" y2="125" />
+                    
+                    <circle class="neural-node-light animate-node-pulse" cx="100" cy="125" r="4" style="animation-delay: 0s;" />
+                    
+                    <circle class="neural-node-light animate-node-pulse" cx="200" cy="80" r="4" style="animation-delay: 0.3s;" />
+                    <circle class="neural-node-light animate-node-pulse" cx="200" cy="125" r="4" style="animation-delay: 0.35s;" />
+                    <circle class="neural-node-light animate-node-pulse" cx="200" cy="170" r="4" style="animation-delay: 0.4s;" />
+                    
+                    <circle class="neural-node-light animate-node-pulse" cx="350" cy="60" r="4" style="animation-delay: 0.6s;" />
+                    <circle class="neural-node-light animate-node-pulse" cx="350" cy="100" r="4" style="animation-delay: 0.65s;" />
+                    <circle class="neural-node-light animate-node-pulse" cx="350" cy="150" r="4" style="animation-delay: 0.7s;" />
+                    <circle class="neural-node-light animate-node-pulse" cx="350" cy="190" r="4" style="animation-delay: 0.75s;" />
+                    
+                    <circle class="neural-node-light animate-node-pulse" cx="500" cy="80" r="4" style="animation-delay: 0.9s;" />
+                    <circle class="neural-node-light animate-node-pulse" cx="500" cy="125" r="4" style="animation-delay: 0.95s;" />
+                    <circle class="neural-node-light animate-node-pulse" cx="500" cy="170" r="4" style="animation-delay: 1s;" />
+                    
+                    <circle class="neural-node-light animate-node-pulse" cx="650" cy="100" r="4" style="animation-delay: 1.2s;" />
+                    <circle class="neural-node-light animate-node-pulse" cx="650" cy="150" r="4" style="animation-delay: 1.25s;" />
+                    
+                    <circle class="neural-node-light animate-node-pulse" cx="750" cy="125" r="4" style="animation-delay: 1.5s;" />
+                </svg>
+                
+                <div class="absolute bottom-0 left-0 right-0 flex justify-center space-x-8 text-xs text-text-muted">
+                    <span class="flex items-center space-x-2">
+                        <div class="w-2 h-2 rounded-full bg-gold-primary animate-pulse-glow"></div>
+                        <span>Input Layer</span>
+                    </span>
+                    <span class="flex items-center space-x-2">
+                        <div class="w-2 h-2 rounded-full bg-gold-primary animate-pulse-glow" style="animation-delay: 0.5s;"></div>
+                        <span>Processing</span>
+                    </span>
+                    <span class="flex items-center space-x-2">
+                        <div class="w-2 h-2 rounded-full bg-gold-primary animate-pulse-glow" style="animation-delay: 1s;"></div>
+                        <span>Output Layer</span>
+                    </span>
+                </div>
+            </div>
+            
+            <div id="trust-indicators" class="flex items-center justify-between border-t border-text-tertiary border-opacity-15 pt-8">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-lock text-gold-dark text-sm"></i>
+                    <span class="text-xs text-text-tertiary">256-bit SSL Encryption</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-certificate text-gold-dark text-sm"></i>
+                    <span class="text-xs text-text-tertiary">SOC 2 Type II Certified</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-shield-halved text-gold-dark text-sm"></i>
+                    <span class="text-xs text-text-tertiary">GDPR Compliant</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-check-double text-gold-dark text-sm"></i>
+                    <span class="text-xs text-text-tertiary">99.9% Uptime SLA</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="right-login-panel" class="w-[576px] bg-white flex items-center justify-center p-12">
+        <div id="login-card" class="w-full max-w-md bg-white border border-gray-200 rounded-2xl p-12 shadow-xl">
+            
+            <div id="card-header" class="text-center mb-10">
+                <div class="flex justify-center mb-6">
+                    <div class="w-16 h-16 gradient-gold rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-brain text-white text-2xl"></i>
+                    </div>
+                </div>
+                <h2 class="font-display text-3xl font-semibold mb-2 text-text-primary">Welcome back</h2>
+                <p class="text-text-tertiary text-sm">Sign in to continue to Euron Chat</p>
+            </div>
+            
+            <form id="login-form" class="space-y-6">
+                
+                <div id="email-input-group" class="space-y-2">
+                    <label for="email" class="block text-sm font-medium text-text-secondary">Email address</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-envelope text-text-muted text-sm"></i>
+                        </div>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email"
+                            placeholder="you@example.com"
+                            class="w-full h-12 bg-bg-tertiary border border-gray-200 rounded-lg pl-11 pr-4 text-text-primary placeholder-text-muted focus:outline-none focus:border-gold-primary input-glow transition-all duration-200"
+                        />
+                    </div>
+                </div>
+                
+                <div id="password-input-group" class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label for="password" class="block text-sm font-medium text-text-secondary">Password</label>
+                        <a href="#" class="text-xs text-gold-dark hover:text-gold-primary transition-colors">Forgot password?</a>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-lock text-text-muted text-sm"></i>
+                        </div>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password"
+                            placeholder="Enter your password"
+                            class="w-full h-12 bg-bg-tertiary border border-gray-200 rounded-lg pl-11 pr-12 text-text-primary placeholder-text-muted focus:outline-none focus:border-gold-primary input-glow transition-all duration-200"
+                        />
+                        <button type="button" class="absolute inset-y-0 right-0 pr-4 flex items-center text-text-muted hover:text-text-secondary transition-colors" onclick="togglePassword()">
+                            <i class="fa-solid fa-eye text-sm" id="password-toggle-icon"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="remember-me-group" class="flex items-center">
+                    <input 
+                        type="checkbox" 
+                        id="remember" 
+                        name="remember"
+                        class="w-4 h-4 rounded border-gray-300 bg-white text-gold-primary focus:ring-2 focus:ring-gold-primary focus:ring-offset-0"
+                    />
+                    <label for="remember" class="ml-2 text-sm text-text-secondary cursor-pointer">Remember me for 30 days</label>
+                </div>
+                
+                <button 
+                    type="submit" 
+                    id="login-button"
+                    class="w-full h-12 gradient-gold rounded-lg text-white font-semibold text-base hover:opacity-90 transition-opacity duration-200 shadow-lg hover:shadow-xl"
+                >
+                    Sign in to Euron
+                </button>
+            </form>
+            
+            <div id="divider" class="relative my-8">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-gray-200"></div>
+                </div>
+                <div class="relative flex justify-center text-xs">
+                    <span class="px-4 bg-white text-text-muted">or continue with</span>
+                </div>
+            </div>
+            
+            <div id="oauth-buttons" class="space-y-3">
+                <button class="w-full h-12 bg-bg-tertiary border border-gray-200 rounded-lg flex items-center justify-center space-x-3 hover:bg-bg-secondary hover:border-gray-300 transition-all duration-200">
+                    <i class="fa-brands fa-google text-lg text-text-primary"></i>
+                    <span class="text-text-secondary font-medium text-sm">Continue with Google</span>
+                </button>
+                
+                <button class="w-full h-12 bg-bg-tertiary border border-gray-200 rounded-lg flex items-center justify-center space-x-3 hover:bg-bg-secondary hover:border-gray-300 transition-all duration-200">
+                    <i class="fa-brands fa-microsoft text-lg text-text-primary"></i>
+                    <span class="text-text-secondary font-medium text-sm">Continue with Microsoft</span>
+                </button>
+                
+                <button class="w-full h-12 bg-bg-tertiary border border-gray-200 rounded-lg flex items-center justify-center space-x-3 hover:bg-bg-secondary hover:border-gray-300 transition-all duration-200">
+                    <i class="fa-brands fa-github text-lg text-text-primary"></i>
+                    <span class="text-text-secondary font-medium text-sm">Continue with GitHub</span>
+                </button>
+            </div>
+            
+            <div id="register-link" class="mt-8 text-center">
+                <p class="text-sm text-text-tertiary">
+                    Don't have an account? 
+                    <a href="#" class="text-gold-dark hover:text-gold-primary font-medium transition-colors">Sign up</a>
+                </p>
+            </div>
+            
+            <div id="terms-privacy" class="mt-8 pt-6 border-t border-gray-100">
+                <p class="text-xs text-text-muted text-center">
+                    By signing in, you agree to our 
+                    <a href="#" class="text-text-tertiary hover:text-gold-dark transition-colors">Terms of Service</a> and 
+                    <a href="#" class="text-text-tertiary hover:text-gold-dark transition-colors">Privacy Policy</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+<script>
+    function togglePassword() {
+        const passwordInput = document.getElementById('password');
+        const toggleIcon = document.getElementById('password-toggle-icon');
+        
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            toggleIcon.classList.remove('fa-eye');
+            toggleIcon.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            toggleIcon.classList.remove('fa-eye-slash');
+            toggleIcon.classList.add('fa-eye');
+        }
+    }
+    
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        console.log('Login form submitted');
+    });
+</script>
+
+</body>
+</html>
